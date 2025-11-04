@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This layout uses a RelativeLayout for simple positioning -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F4F8"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Search Bar -->
+
+    <!-- Main Weather Info Container -->
+
+    <LinearLayout
+        android:id="@+id/mainWeatherInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/searchView"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/card_background"
+        android:elevation="4dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvCityName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="Search for a City"
+            android:textColor="#333333"
+            android:textSize="24sp" />
+
+        <ImageView
+            android:id="@+id/ivWeatherIcon"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/ic_default_weather" /> <!-- Make sure this icon exists -->
+
+        <TextView
+            android:id="@+id/tvTemperature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-light"
+            android:text="--°C"
+            android:textColor="#000000"
+            android:textSize="60sp" />
+
+        <TextView
+            android:id="@+id/tvCondition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-regular"
+            android:text="Condition"
+            android:textColor="#555555"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+
+    <!-- Details Grid -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/mainWeatherInfo"
+        android:layout_marginTop="24dp"
+        android:columnCount="2"
+        android:rowCount="3">
+
+        <!-- Humidity -->
+        <LinearLayout
+            style="@style/WeatherDetailBox"
+            android:layout_columnWeight="1">
+
+            <ImageView
+                style="@style/WeatherDetailIcon"
+                android:src="@drawable/ic_humidity" /> <!-- Make sure this icon exists -->
+
+            <TextView
+                style="@style/WeatherDetailLabel"
+                android:text="Humidity" />
+
+            <TextView
+                android:id="@+id/tvHumidity"
+                style="@style/WeatherDetailValue"
+                android:text="--%" />
+        </LinearLayout>
+
+        <!-- Min/Max Temp -->
+        <LinearLayout
+            style="@style/WeatherDetailBox"
+            android:layout_columnWeight="1">
+
+            <ImageView
+                style="@style/WeatherDetailIcon"
+                android:src="@drawable/ic_temp" /> <!-- Make sure this icon exists -->
+
+            <TextView
+                style="@style/WeatherDetailLabel"
+                android:text="Min / Max" />
+
+            <TextView
+                android:id="@+id/tvMinMaxTemp"
+                style="@style/WeatherDetailValue"
+                android:text="--°C / --°C" />
+        </LinearLayout>
+
+        <!-- Sunrise -->
+        <LinearLayout
+            style="@style/WeatherDetailBox"
+            android:layout_columnWeight="1">
+
+            <ImageView
+                style="@style/WeatherDetailIcon"
+                android:src="@drawable/ic_sunrise" /> <!-- Make sure this icon exists -->
+
+            <TextView
+                style="@style/WeatherDetailLabel"
+                android:text="Sunrise" />
+
+            <TextView
+                android:id="@+id/tvSunriseValue"
+                style="@style/WeatherDetailValue"
+                android:text="--:--" />
+        </LinearLayout>
+
+        <!-- Sunset -->
+        <LinearLayout
+            style="@style/WeatherDetailBox"
+            android:layout_columnWeight="1">
+
+            <ImageView
+                style="@style/WeatherDetailIcon"
+                android:src="@drawable/ic_sunset" /> <!-- Make sure this icon exists -->
+
+            <TextView
+                style="@style/WeatherDetailLabel"
+                android:text="Sunset" />
+
+            <TextView
+                android:id="@+id/tvSunsetValue"
+                style="@style/WeatherDetailValue"
+                android:text="--:--" />
+        </LinearLayout>
+
+    </GridLayout>
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/searchView"
+        android:layout_width="362dp"
+        android:layout_height="27dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="35dp"
+        android:layout_marginEnd="27dp"
+        android:background="@drawable/search_background"
+        android:elevation="4dp"
+        android:iconifiedByDefault="false"
+        android:imeOptions="actionSearch"
+        android:queryHint="Search for a city..." />
+
+</RelativeLayout>
+

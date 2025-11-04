@@ -5,7 +5,7 @@
     THIS IS THE DEFAULT THEME YOUR APP ALREADY HAS
     ==================================================
     -->
-    <style name="Theme.WeatherApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <style name="Theme.WeatherApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!--
           You can leave all the default color items here,
           like colorPrimary, colorOnPrimary, etc.
